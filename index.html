@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What�s New at the Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f1a2b;
+      --muted: #4f5d75;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --blue: #1d4e89;
+      --blue-2: #2b6cb0;
+      --gold: #c9a227;
+      --gold-2: #f2d16b;
+      --teal: #1f7a7a;
+      --line: #e3e8f2;
+      --shadow: 0 18px 40px rgba(15, 26, 43, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: radial-gradient(1200px 600px at 10% -10%, #e3edf9 0%, rgba(227, 237, 249, 0) 60%),
+                  radial-gradient(900px 500px at 100% 0%, #fff2cf 0%, rgba(255, 242, 207, 0) 55%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      margin: 0 0 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 520px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(120deg, var(--blue), var(--blue-2));
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(29, 78, 137, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cta:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(29, 78, 137, 0.35); }
+
+    .hero-panel {
+      position: relative;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      min-height: 320px;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: -40px auto auto -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle at 30% 30%, var(--gold-2), rgba(242, 209, 107, 0.1));
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      bottom: -50px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle at 60% 40%, #c7e4ff, rgba(199, 228, 255, 0.08));
+      border-radius: 40% 60% 55% 45%;
+      z-index: 0;
+    }
+
+    .hero-panel-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-chart {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: #f3f7ff;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid #e2eaf7;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--blue);
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin: 0 0 8px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      margin: 0 0 26px;
+      max-width: 720px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 24px rgba(15, 26, 43, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(15, 26, 43, 0.15);
+    }
+
+    .icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: linear-gradient(140deg, #e2f0ff, #f9f5e6);
+      border: 1px solid #e3e8f2;
+    }
+
+    .icon {
+      width: 28px;
+      height: 28px;
+      fill: var(--blue);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0f5ff;
+      color: var(--blue);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .book-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      box-shadow: 0 12px 24px rgba(15, 26, 43, 0.08);
+    }
+
+    .book-cover {
+      height: 150px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4e89, #7aa6d9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .featured {
+      border: 2px solid var(--gold);
+      position: relative;
+    }
+
+    .featured::before {
+      content: "Featured New Arrivals";
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      background: var(--gold);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      border-left: 3px solid #d9e3f4;
+      padding-left: 24px;
+    }
+
+    .timeline-item {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 5px #e6eefb;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: linear-gradient(140deg, #ffffff, #f7fbff);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--line);
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(15, 26, 43, 0.08);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--teal);
+      font-family: "Playfair Display", "Times New Roman", serif;
+    }
+
+    .announcements {
+      display: grid;
+      gap: 16px;
+    }
+
+    .bulletin {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      border-left: 4px solid var(--gold);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 20px rgba(15, 26, 43, 0.06);
+    }
+
+    footer {
+      background: #0f1a2b;
+      color: #f4f7ff;
+      padding: 36px 0 50px;
+      margin-top: 30px;
+    }
+
+    footer a { color: #f4f7ff; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 247, 255, 0.3);
+      transition: background 0.2s ease;
+    }
+    .socials a:hover { background: rgba(244, 247, 255, 0.12); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 54px 0 48px; }
+      .hero-panel { min-height: unset; }
+      .timeline { padding-left: 18px; }
+      .timeline-item::before { left: -27px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="section">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="tag">Library Update Bulletin</div>
+        <h1 class="hero-title">What's New at the Library</h1>
+        <p class="hero-sub">Welcome to the latest highlights from our library. Discover new services, explore fresh resources, and mark your calendar for upcoming programs designed to support learning and research.</p>
+        <a class="cta" href="#updates">
+          Explore Updates
+          <span aria-hidden="true">?</span>
+        </a>
+      </div>
+      <div class="hero-panel reveal" aria-label="Infographic overview">
+        <div class="hero-panel-content">
+          <strong>Library Growth Snapshot</strong>
+          <div class="mini-chart">
+            <div class="mini-card">
+              <strong>520+</strong>
+              New Books
+            </div>
+            <div class="mini-card">
+              <strong>4</strong>
+              New Services
+            </div>
+            <div class="mini-card">
+              <strong>9</strong>
+              Events
+            </div>
+          </div>
+          <svg viewBox="0 0 320 120" role="img" aria-label="Reading trend line" style="width: 100%; height: 120px;">
+            <defs>
+              <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1d4e89" />
+                <stop offset="100%" stop-color="#c9a227" />
+              </linearGradient>
+            </defs>
+            <path d="M10 90 L70 60 L130 70 L190 40 L250 55 L310 20" fill="none" stroke="url(#lineGradient)" stroke-width="6" stroke-linecap="round" />
+            <circle cx="70" cy="60" r="6" fill="#1d4e89" />
+            <circle cx="190" cy="40" r="6" fill="#c9a227" />
+            <circle cx="310" cy="20" r="6" fill="#1d4e89" />
+          </svg>
+          <p class="section-lead" style="margin: 0;">Academic resources, flexible spaces, and expert support are expanding this semester.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="updates">
+      <div class="container">
+        <h2 class="section-title">New Library Services</h2>
+        <p class="section-lead">Modern support options designed to make research, studying, and accessing materials more convenient.</p>
+        <div class="card-grid">
+          <article class="info-card reveal">
+            <div class="icon-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7v4.5A2.5 2.5 0 0 0 7.5 16H8v2a4 4 0 0 0 8 0v-2h.5A2.5 2.5 0 0 0 19 13.5V9a7 7 0 0 0-7-7Zm3 16a3 3 0 0 1-6 0v-2h6Zm3-4.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 13.5V9a6 6 0 0 1 12 0Z"/></svg>
+            </div>
+            <h3>Digital Research Assistance</h3>
+            <p>On-demand consultations and curated research guides delivered by subject specialists.</p>
+          </article>
+          <article class="info-card reveal">
+            <div class="icon-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 10.5 10.5A10.51 10.51 0 0 0 12 1.5Zm0 19A8.5 8.5 0 1 1 20.5 12 8.51 8.51 0 0 1 12 20.5Zm.75-13.25h-1.5v5l4.5 2.7.75-1.23-3.75-2.22Z"/></svg>
+            </div>
+            <h3>Extended Library Hours</h3>
+            <p>More late-night and weekend access with dedicated quiet study floors.</p>
+          </article>
+          <article class="info-card reveal">
+            <div class="icon-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16.5l-4-2-4 2-4-2-4 2V4a2 2 0 0 1 2-2Zm0 2v12.5l2-1 4 2 4-2 2 1V4Z"/></svg>
+            </div>
+            <h3>Online Book Reservation</h3>
+            <p>Reserve materials online and receive ready-for-pickup notifications.</p>
+          </article>
+          <article class="info-card reveal">
+            <div class="icon-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v2H3V4Zm2 4h14v12H5V8Zm4 2v8h2v-8H9Zm4 0v8h2v-8h-2Z"/></svg>
+            </div>
+            <h3>Study Space Booking</h3>
+            <p>Book group rooms, media studios, and quiet zones with real-time availability.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Newly Acquired Books &amp; Resources</h2>
+        <p class="section-lead">Fresh titles and digital resources across academic and leisure categories.</p>
+        <div class="books-grid">
+          <article class="book-card reveal featured">
+            <div class="book-cover">Academic Essentials<br />2026 Edition</div>
+            <div>
+              <strong>Academic Books</strong>
+              <p>New textbooks, research handbooks, and discipline-specific references.</p>
+            </div>
+          </article>
+          <article class="book-card reveal">
+            <div class="book-cover" style="background: linear-gradient(135deg, #1f7a7a, #7fd1d1);">Stories &amp; Classics</div>
+            <div>
+              <strong>Fiction &amp; Literature</strong>
+              <p>Prize winners, contemporary voices, and enduring classics for readers.</p>
+            </div>
+          </article>
+          <article class="book-card reveal">
+            <div class="book-cover" style="background: linear-gradient(135deg, #c9a227, #f2d16b); color: #0f1a2b;">Digital Access Hub</div>
+            <div>
+              <strong>E-books &amp; Databases</strong>
+              <p>Expanded journals, analytics tools, and on-demand e-book collections.</p>
+            </div>
+          </article>
+          <article class="book-card reveal">
+            <div class="book-cover" style="background: linear-gradient(135deg, #5b7aa6, #a3b8d4);">Reference Core</div>
+            <div>
+              <strong>Reference Materials</strong>
+              <p>Updated encyclopedias, citation guides, and research quick starts.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Upcoming Library Activities &amp; Programs</h2>
+        <p class="section-lead">Plan ahead with our academic programs and community engagement events.</p>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <strong>Feb 18, 2026 - 1:00 PM</strong>
+            <p>Book Fair Showcase featuring new academic publishers and indie presses.</p>
+          </article>
+          <article class="timeline-item reveal">
+            <strong>Feb 25, 2026 - 4:30 PM</strong>
+            <p>Reading Program Kickoff: campus-wide reading initiative and sign-ups.</p>
+          </article>
+          <article class="timeline-item reveal">
+            <strong>Mar 3, 2026 - 11:00 AM</strong>
+            <p>Workshops &amp; Seminars on citation tools, data literacy, and research design.</p>
+          </article>
+          <article class="timeline-item reveal">
+            <strong>Mar 10, 2026 - 9:30 AM</strong>
+            <p>Library Orientation tours for new students and faculty partners.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Quick Stats</h2>
+        <p class="section-lead">A snapshot of growth and community engagement.</p>
+        <div class="stats">
+          <div class="stat-card reveal">
+            <strong>520+</strong>
+            New books added
+          </div>
+          <div class="stat-card reveal">
+            <strong>4</strong>
+            New services launched
+          </div>
+          <div class="stat-card reveal">
+            <strong>9</strong>
+            Upcoming events
+          </div>
+          <div class="stat-card reveal">
+            <strong>3,200</strong>
+            Active library users
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Announcements</h2>
+        <p class="section-lead">Important reminders and quick updates.</p>
+        <div class="announcements">
+          <div class="bulletin reveal">
+            <strong>Registration deadline:</strong> Sign up for spring workshops by Feb 20, 2026.
+          </div>
+          <div class="bulletin reveal">
+            <strong>Reminder:</strong> Reserve group study rooms at least 48 hours in advance.
+          </div>
+          <div class="bulletin reveal">
+            <strong>Notice:</strong> Digital archives will be unavailable for maintenance on Mar 6, 2026 (7:00 PM - 10:00 PM).
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>Library Contact</h3>
+        <p>web-devguy.github<br />+6312 345 6789<br />BSU La Trinidad Library</p>
+      </div>
+      <div>
+        <h3>Hours &amp; Location</h3>
+        <p>Mon - Thu: 8:00 AM - 10:00 PM<br />Fri: 8:00 AM - 6:00 PM<br />Sat - Sun: 10:00 AM - 6:00 PM</p>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <div class="socials">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
